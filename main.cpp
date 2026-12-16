@@ -18,7 +18,8 @@ bool readNumber(const std::string& prompt, int& value) {
     std::cout << prompt;
     if (!std::getline(std::cin, line)) return false;
     std::istringstream input(line);
-    if (!(input >> value)) {
+    char extra;
+    if (!(input >> value) || (input >> extra)) {
         std::cout << "Enter a whole number.\n";
         return false;
     }
