@@ -1,0 +1,83 @@
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <vector>
+
+struct Book {
+    int id;
+    std::string title;
+    std::string author;
+    bool available = true;
+};
+
+using Catalogue = std::vector<Book>;
+
+// Read whole lines so a bad number cannot leave input for the next prompt.
+bool readNumber(const std::string& prompt, int& value) {
+    std::string line;
+    std::cout << prompt;
+    if (!std::getline(std::cin, line)) return false;
+    std::istringstream input(line);
+    if (!(input >> value)) {
+        std::cout << "Enter a whole number.\n";
+        return false;
+    }
+    return true;
+}
+
+bool readText(const std::string& prompt, std::string& text) {
+    std::cout << prompt;
+    if (!std::getline(std::cin, text)) return false;
+    const auto first = text.find_first_not_of(" \t\r");
+    if (first == std::string::npos) {
+        std::cout << "This field cannot be blank.\n";
+        return false;
+    }
+    text = text.substr(first, text.find_last_not_of(" \t\r") - first + 1);
+    return true;
+}
+
+void printBook(const Book& book) {
+    std::cout << '#' << book.id << " | " << book.title << " | " << book.author
+              << " | " << (book.available ? "Available" : "Issued") << '\n';
+}
+
+void addBook(Catalogue& books) {
+    Book book;
+    if (!readNumber("New book ID: ", book.id)) return;
+    if (book.id <= 0) {
+        std::cout << "ID must be positive.\n";
+        return;
+    }
+    for (const Book& entry : books) {
+        if (entry.id == book.id) {
+            std::cout << "ID already in use.\n";
+            return;
+        }
+    }
+    if (!readText("Title: ", book.title) || !readText("Author: ", book.author)) return;
+    books.push_back(book);
+    std::cout << "Book added.\n";
+}
+
+void displayBooks(const Catalogue& books) {
+    if (books.empty()) std::cout << "Catalogue is empty.\n";
+    for (const Book& book : books) printBook(book);
+}
+
+int main() {
+    Catalogue books;
+    while (std::cin) {
+        std::cout << "\nLibrary Manager\n"
+                  << "1. Add a book\n2. Display all books\n"
+                  << "0. Exit\n";
+        int choice;
+        if (!readNumber("Choice: ", choice)) continue;
+        switch (choice) {
+            case 1: addBook(books); break;
+            case 2: displayBooks(books); break;
+            case 0: std::cout << "Goodbye.\n"; return 0;
+            default: std::cout << "Unknown option.\n";
+        }
+    }
+}

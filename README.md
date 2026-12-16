@@ -12,3 +12,8 @@ g++ -std=c++17 -Wall -Wextra -O2 main.cpp -o library
 ```
 
 For Windows with MinGW, use `-o library.exe` and start `.\library.exe` in PowerShell.
+
+## Using the catalogue
+
+Choose **1** to add a book and **2** to list all entries. IDs must be unique.
+Titles and authors can contain spaces. Choose **0** to exit.
