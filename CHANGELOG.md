@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1 - 2026-12-16
+
+- Reject numeric prefixes such as `17abc` or `2.5` instead of accepting a different ID or command.
+- Keep surrounding whitespace valid and test both cases.
+
 ## v1.2.0 - 2026-12-16
 
 - Issue an available book and accept its return. Reject repeated transactions.
