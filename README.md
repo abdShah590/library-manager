@@ -17,3 +17,5 @@ For Windows with MinGW, use `-o library.exe` and start `.\library.exe` in PowerS
 
 Choose **1** to add a book and **2** to list all entries. IDs must be unique.
 Titles and authors can contain spaces. Choose **0** to exit.
+
+Choose **3** and enter an ID to see one book and its current status.
