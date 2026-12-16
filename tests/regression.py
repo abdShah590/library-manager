@@ -48,3 +48,7 @@ check("4/5  Leave other IDs intact", add + ["4", "88", "5", "88", "2"],
       ["Book not found.", "Book not found.", book + "Available"])
 check("Menu recovery after invalid input", ["7", "x", "2"],
       ["Unknown option.", "Enter a whole number.", "Catalogue is empty."])
+check("Reject a malformed loan ID", add + ["4", "17abc", "3", "17"],
+      ["Enter a whole number.", book + "Available"], ["Book issued."])
+check("Reject decimal choices but allow spaces", ["2.5", "  2  "],
+      ["Enter a whole number.", "Catalogue is empty."])
