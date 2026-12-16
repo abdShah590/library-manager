@@ -42,6 +42,13 @@ void printBook(const Book& book) {
               << " | " << (book.available ? "Available" : "Issued") << '\n';
 }
 
+const Book* findBook(const Catalogue& books, int id) {
+    for (const Book& book : books) {
+        if (book.id == id) return &book;
+    }
+    return nullptr;
+}
+
 void addBook(Catalogue& books) {
     Book book;
     if (!readNumber("New book ID: ", book.id)) return;
@@ -49,11 +56,9 @@ void addBook(Catalogue& books) {
         std::cout << "ID must be positive.\n";
         return;
     }
-    for (const Book& entry : books) {
-        if (entry.id == book.id) {
-            std::cout << "ID already in use.\n";
-            return;
-        }
+    if (findBook(books, book.id)) {
+        std::cout << "ID already in use.\n";
+        return;
     }
     if (!readText("Title: ", book.title) || !readText("Author: ", book.author)) return;
     books.push_back(book);
