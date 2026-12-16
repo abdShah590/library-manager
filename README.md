@@ -19,3 +19,12 @@ Choose **1** to add a book and **2** to list all entries. IDs must be unique.
 Titles and authors can contain spaces. Choose **0** to exit.
 
 Choose **3** and enter an ID to see one book and its current status.
+
+Choose **4** to issue an available book and **5** to return an issued book.
+Enter its ID when prompted. Repeating a transaction leaves the book unchanged.
+
+## Regression tests
+
+With Python 3 and a compiled binary in this directory, run
+`python3 tests/regression.py ./library` or `py tests/regression.py .\library.exe`.
+Each case starts a new process so that no earlier test can affect the next one.
