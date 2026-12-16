@@ -65,17 +65,20 @@ void displayBooks(const Catalogue& books) {
     for (const Book& book : books) printBook(book);
 }
 
-void issueBook(Catalogue& books) {
+enum class Action { Issue, Return };
+
+void updateLoan(Catalogue& books, Action action) {
+    const bool issuing = action == Action::Issue;
     int id;
-    if (!readNumber("Issue ID: ", id)) return;
+    if (!readNumber(issuing ? "Issue ID: " : "Return ID: ", id)) return;
     for (Book& book : books) {
         if (book.id != id) continue;
-        if (book.available) {
-            book.available = false;
-            std::cout << "Book issued.\n";
-        } else {
-            std::cout << "Already issued.\n";
+        if (book.available != issuing) {
+            std::cout << (issuing ? "Already issued.\n" : "Already available.\n");
+            return;
         }
+        book.available = !issuing;
+        std::cout << (issuing ? "Book issued.\n" : "Book returned.\n");
         return;
     }
     std::cout << "Book not found.\n";
@@ -86,14 +89,15 @@ int main() {
     while (std::cin) {
         std::cout << "\nLibrary Manager\n"
                   << "1. Add a book\n2. Display all books\n"
-                  << "3. Issue a book\n"
+                  << "3. Issue a book\n4. Return a book\n"
                   << "0. Exit\n";
         int choice;
         if (!readNumber("Choice: ", choice)) continue;
         switch (choice) {
             case 1: addBook(books); break;
             case 2: displayBooks(books); break;
-            case 3: issueBook(books); break;
+            case 3: updateLoan(books, Action::Issue); break;
+            case 4: updateLoan(books, Action::Return); break;
             case 0: std::cout << "Goodbye.\n"; return 0;
             default: std::cout << "Unknown option.\n";
         }
