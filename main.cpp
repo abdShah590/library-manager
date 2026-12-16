@@ -49,6 +49,14 @@ const Book* findBook(const Catalogue& books, int id) {
     return nullptr;
 }
 
+void searchBook(const Catalogue& books) {
+    int id;
+    if (!readNumber("Search ID: ", id)) return;
+    const Book* book = findBook(books, id);
+    if (book) printBook(*book);
+    else std::cout << "Book not found.\n";
+}
+
 void addBook(Catalogue& books) {
     Book book;
     if (!readNumber("New book ID: ", book.id)) return;
@@ -75,12 +83,14 @@ int main() {
     while (std::cin) {
         std::cout << "\nLibrary Manager\n"
                   << "1. Add a book\n2. Display all books\n"
+                  << "3. Search by ID\n"
                   << "0. Exit\n";
         int choice;
         if (!readNumber("Choice: ", choice)) continue;
         switch (choice) {
             case 1: addBook(books); break;
             case 2: displayBooks(books); break;
+            case 3: searchBook(books); break;
             case 0: std::cout << "Goodbye.\n"; return 0;
             default: std::cout << "Unknown option.\n";
         }
